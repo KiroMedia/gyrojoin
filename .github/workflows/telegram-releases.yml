@@ -1,0 +1,56 @@
+name: Telegram · GyroJoin releases
+
+on:
+  release:
+    types: [published, edited]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      recover_message_id:
+        description: 'Recovery only: existing Telegram message ID after an uncertain send'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-gyrojoin-releases
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Always run reviewed code from main, never code from a release tag.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test release publisher
+        run: python3 -m unittest discover -s automation -p 'test_*.py' -v
+      - name: Publish new releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '-1005783932318'
+          TELEGRAM_THREAD_ID: '2'
+          APP_NAME: GyroJoin
+          RECOVER_MESSAGE_ID: ${{ inputs.recover_message_id }}
+        shell: bash
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "::notice::Add the TELEGRAM_BOT_TOKEN Actions secret to activate publication."
+            exit 0
+          fi
+          args=()
+          if [ -n "$RECOVER_MESSAGE_ID" ]; then
+            if ! [[ "$RECOVER_MESSAGE_ID" =~ ^[0-9]+$ ]]; then
+              echo "::error::Recovery message ID must be numeric."
+              exit 1
+            fi
+            args+=(--recover-message-id "$RECOVER_MESSAGE_ID")
+          fi
+          python3 automation/telegram_releases.py "${args[@]}"
