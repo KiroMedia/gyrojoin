@@ -10,7 +10,7 @@
   ],
   "current": null,
   "pending": {
-    "phase": "sending",
+    "phase": "sent",
     "post": {
       "release_id": 468396158,
       "tag": "v26.11.13",
@@ -30,7 +30,8 @@
             }
           ]
         ]
-      }
+      },
+      "message_id": 10
     }
   }
 }
