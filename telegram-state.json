@@ -6,32 +6,30 @@
     "thread_id": 2
   },
   "seen_ids": [
-    468386399
+    468386399,
+    468396158
   ],
-  "current": null,
-  "pending": {
-    "phase": "sent",
-    "post": {
-      "release_id": 468396158,
-      "tag": "v26.11.13",
-      "text": "<b>GyroJoin 26.11 beta 13</b>\n🧪 Бета-версия\n\n<b>Что нового</b>\n• При ручной проверке обновлений возвращено сообщение «У вас установлена актуальная версия.»",
-      "reply_markup": {
-        "inline_keyboard": [
-          [
-            {
-              "text": "⬇️ Скачать · macOS · Apple Silicon",
-              "url": "https://github.com/KiroMedia/gyrojoin/releases/download/v26.11.13/GyroJoin_26.11-beta-13_macOS_AppleSilicon.zip"
-            }
-          ],
-          [
-            {
-              "text": "📋 Релиз на GitHub",
-              "url": "https://github.com/KiroMedia/gyrojoin/releases/tag/v26.11.13"
-            }
-          ]
+  "current": {
+    "release_id": 468396158,
+    "tag": "v26.11.13",
+    "text": "<b>GyroJoin 26.11 beta 13</b>\n🧪 Бета-версия\n\n<b>Что нового</b>\n• При ручной проверке обновлений возвращено сообщение «У вас установлена актуальная версия.»",
+    "reply_markup": {
+      "inline_keyboard": [
+        [
+          {
+            "text": "⬇️ Скачать · macOS · Apple Silicon",
+            "url": "https://github.com/KiroMedia/gyrojoin/releases/download/v26.11.13/GyroJoin_26.11-beta-13_macOS_AppleSilicon.zip"
+          }
+        ],
+        [
+          {
+            "text": "📋 Релиз на GitHub",
+            "url": "https://github.com/KiroMedia/gyrojoin/releases/tag/v26.11.13"
+          }
         ]
-      },
-      "message_id": 10
-    }
-  }
+      ]
+    },
+    "message_id": 10
+  },
+  "pending": null
 }
