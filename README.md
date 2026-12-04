@@ -5,7 +5,7 @@
 GyroJoin находит части записей DJI в выбранной папке и автоматически группирует их для склейки. Совместимые фрагменты объединяются в один MP4 без перекодирования. Для поддерживаемых записей DJI O4 и O4 Pro GyroJoin пересчитывает временные метки гироданных, чтобы подготовить материал к стабилизации в Gyroflow.
 
 [**Скачать GyroJoin бесплатно**](https://github.com/KiroMedia/gyrojoin/releases)\
-Текущий выпуск — **26.11 beta 13**. Требуется **Mac с Apple Silicon и macOS 15.0 или новее**.
+Текущий выпуск — **26.12**. Требуется **Mac с Apple Silicon и macOS 15.0 или новее**.
 
 [![Поддержите GyroJoin](assets/support-gyrojoin.svg)](https://pay.cloudtips.ru/p/68de7ddf)
 
