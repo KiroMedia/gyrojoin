@@ -39,7 +39,7 @@
     "message_id": 13
   },
   "pending": {
-    "phase": "sending",
+    "phase": "sent",
     "post": {
       "release_id": 482090810,
       "tag": "v26.12.4",
@@ -66,7 +66,8 @@
           ]
         ]
       },
-      "fingerprint": "585ca54f8c8d7b27a51697eced136d5bab13007d3423bf91f989338ab0ed7206"
+      "fingerprint": "585ca54f8c8d7b27a51697eced136d5bab13007d3423bf91f989338ab0ed7206",
+      "message_id": 15
     }
   }
 }
