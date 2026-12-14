@@ -38,5 +38,35 @@
     },
     "message_id": 13
   },
-  "pending": null
+  "pending": {
+    "phase": "sending",
+    "post": {
+      "release_id": 482090810,
+      "tag": "v26.12.4",
+      "text": "<b>GyroJoin 26.12.4</b>\n✅ Стабильная версия\n\n<b>Что нового</b>\n• Что нового\n• Установка через DMG. Откройте образ и перетащите GyroJoin.app в папку Applications («Программы»). ZIP доступен отдельно и используется при скачивании обновлений из приложения.\n• Совместимое сохранение на внешних дисках. Если том отклоняет переименование с защитой от перезаписи, GyroJoin сохраняет проверенный MP4 совместимым способом, сохраняя существующие файлы. Этот режим рассчитан в том числе на тома exFAT, где возникает такой отказ.\n• Проверка доступа к папкам. GyroJoin проверяет чтение исходников при выборе папки и запись результата перед склейкой. При отказе в доступе предлагает открыть настройки macOS.\n• Диагностика. В меню «Справка» → «Сообщить о проблеме…» можно просмотреть и сохранить отчёт с последней ошибкой и хронологией обработки.\n• Требования: Mac с Apple Silicon и macOS 15.0 или новее.\n• Поддержать проект · Обратная связь",
+      "reply_markup": {
+        "inline_keyboard": [
+          [
+            {
+              "text": "⬇️ Скачать · macOS · Apple Silicon",
+              "url": "https://github.com/KiroMedia/gyrojoin/releases/download/v26.12.4/GyroJoin_26.12.4_macOS_AppleSilicon.dmg"
+            }
+          ],
+          [
+            {
+              "text": "⬇️ Скачать · macOS · Apple Silicon",
+              "url": "https://github.com/KiroMedia/gyrojoin/releases/download/v26.12.4/GyroJoin_26.12.4_macOS_AppleSilicon.zip"
+            }
+          ],
+          [
+            {
+              "text": "📋 Релиз на GitHub",
+              "url": "https://github.com/KiroMedia/gyrojoin/releases/tag/v26.12.4"
+            }
+          ]
+        ]
+      },
+      "fingerprint": "585ca54f8c8d7b27a51697eced136d5bab13007d3423bf91f989338ab0ed7206"
+    }
+  }
 }
