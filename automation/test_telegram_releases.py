@@ -120,6 +120,20 @@ class PublisherTests(unittest.TestCase):
             other.run([release(2)], "GyroJoin")
         self.assertEqual(len(self.sent()), 1)
 
+    def test_heading_is_not_repeated_and_download_formats_are_distinct(self):
+        item = release(1)
+        item["body"] = "## Что нового\n\n- Исправлена проверка обновлений."
+        dmg = copy.deepcopy(item["assets"][0])
+        dmg["name"] = "GyroJoin_macOS_AppleSilicon.dmg"
+        dmg["browser_download_url"] = dmg["browser_download_url"].replace("app.zip", "app.dmg")
+        item["assets"].append(dmg)
+        post = make_post(item, "GyroJoin")
+        self.assertEqual(post["text"].count("Что нового"), 1)
+        labels = [row[0]["text"] for row in post["reply_markup"]["inline_keyboard"]]
+        self.assertIn("ZIP", labels[0])
+        self.assertIn("DMG", labels[1])
+        self.assertNotEqual(labels[0], labels[1])
+
     def test_escape_notes_and_direct_installer_button(self):
         post = make_post(release(1), "GyroJoin")
         self.assertIn("&lt;окно&gt; &amp;", post["text"])
@@ -131,3 +145,4 @@ class PublisherTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
