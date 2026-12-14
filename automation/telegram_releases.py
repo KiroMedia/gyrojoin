@@ -164,13 +164,17 @@ def asset_label(asset):
         platform = "Linux"
     else:
         platform = asset["name"]
-    return ("⬇️ Скачать · " + platform)[:60]
+    extension = next((ext.upper().lstrip(".") for ext in INSTALLERS if name.endswith(ext)), "")
+    return ("⬇️ Скачать " + extension + " · " + platform)[:60]
 
 
 def clean_notes(body):
     """Treat release Markdown as data, never as Telegram markup or instructions."""
     lines = []
     for line in (body or "").splitlines():
+        heading = re.match(r"^\s*#{1,6}\s+(.+?)\s*$", line)
+        if heading and heading.group(1).strip().lower() in ("что нового", "what's new", "changelog"):
+            continue
         line = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", line)
         line = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line)
         line = re.sub(r"^\s*#{1,6}\s*", "", line)
@@ -318,3 +322,4 @@ if __name__ == "__main__":
         # API errors are sanitized above; never print request objects or traceback URLs.
         print(str(error), file=sys.stderr)
         sys.exit(1)
+
